@@ -1,0 +1,26 @@
+Dataset size: 8494 rows, 15 features
+Train: 5096 (60.0%)
+Validation: 1699 (20.0%)
+Test: 1699 (20.0%)
+
+Features: ['brand_id', 'loves_count', 'rating', 'reviews', 'limited_edition', 'new', 'online_only', 'out_of_stock', 'sephora_exclusive', 'child_count', 'ingredient_count', 'highlights_count', 'name_length', 'brand_avg_rating', 'has_variations']
+
+Correlation with price:
+price_usd            1.000000
+price_usd_log        0.833257
+is_premium           0.689951
+online_only          0.091808
+has_variations       0.077812
+rating               0.056934
+limited_edition      0.046343
+brand_avg_rating     0.032068
+new                  0.028793
+ingredient_count     0.012068
+out_of_stock        -0.022198
+child_count         -0.051893
+highlights_count    -0.055640
+reviews             -0.056365
+brand_id            -0.066667
+name_length         -0.088886
+loves_count         -0.089607
+sephora_exclusive   -0.140527

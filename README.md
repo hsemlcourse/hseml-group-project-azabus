@@ -1,9 +1,9 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/kOqwghv0)
 # ML Project — [Название проекта]
 
-**Студент:** [ФИО / Student ID]
+**Студент:** Забуселова Алена Николаевна
 
-**Группа:** [Группа]
+**Группа:** БИВ232
 
 
 ## Оглавление
@@ -20,11 +20,14 @@
 
 <!-- Кратко опишите задачу: что предсказываем, какой датасет, метрика качества -->
 
-**Задача:** [Классификация / Регрессия / Кластеризация / ...]
+**Задача:** Регрессия — предсказание цены косметического продукта (price_usd) на основе его характеристик.
 
-**Датасет:** [Название и источник датасета]
+**Датасет:** [Sephora Products and Skincare Reviews](https://www.kaggle.com/datasets/liguodongduo/sephora-products-and-skincare-reviews) (Kaggle, March 2023)
 
-**Целевая метрика:** [Accuracy / F1 / RMSE / ...]
+**Целевая метрика:** 
+- **MAE** (Mean Absolute Error) — основная метрика, интерпретируемая в долларах
+- **RMSE** — для оценки влияния выбросов
+- **R²** — доля объяснённой дисперсии
 
 
 ## Структура репозитория
@@ -32,13 +35,12 @@
 ```
 .
 ├── data
-│   ├── processed               # Очищенные и обработанные данные
-│   └── raw                     # Исходные файлы
+│   ├── product_info.csv # Исходный датасет (8494×27)
+│   ├── products_cleaned.csv # Очищенные данные (8494×29)
+│   └── split_info.txt # Информация о сплите и признаках
 ├── models                      # Сохранённые модели 
 ├── notebooks
-│   ├── 01_eda.ipynb            # EDA
-│   ├── 02_baseline.ipynb       # Baseline-модель
-│   └── 03_experiments.ipynb    # Эксперименты и ablation study
+│   └── analyse.ipynb # Полный анализ CP1 (EDA, очистка, фичи, сплит)
 ├── presentation                # Презентация для защиты
 ├── report
 │   ├── images                  # Изображения для отчёта
@@ -55,10 +57,13 @@
 ## Запуск
 
 Этот блок замените способом запуска вашего сервиса.
+
+---
+
 ```bash
 # 1. Клонировать репозиторий
-git clone <url>
-cd <repo-name>
+git clone https://github.com/hsemlcourse/hseml-group-project-azabus.git
+cd hseml-group-project-azabus
 
 # 2. Создать виртуальное окружение
 python -m venv .venv
@@ -67,8 +72,9 @@ source .venv/bin/activate   # Linux/macOS
 
 # 3. Установить зависимости
 pip install -r requirements.txt
-```
 
+# 4. Запустить Jupyter Notebook
+jupyter notebook notebooks/analyse.ipynb
 ## Данные
 - `data/raw/` — исходные файлы
 - `data/processed/` — предобработанные данные
@@ -83,5 +89,5 @@ pip install -r requirements.txt
 
 
 ## Отчёт
-
+Отчет по этапу СР1 : [`report/report_sr1.md`](report/report_sr1.md)
 Финальный отчёт: [`report/report.md`](report/report.md)
