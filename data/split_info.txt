@@ -1,26 +1,29 @@
-Dataset size: 8494 rows, 15 features
+=== ИНФОРМАЦИЯ О СПЛИТЕ ===
+Dataset size: 8494 rows, 14 features
 Train: 5096 (60.0%)
 Validation: 1699 (20.0%)
 Test: 1699 (20.0%)
+Random seed: 42
 
-Features: ['brand_id', 'loves_count', 'rating', 'reviews', 'limited_edition', 'new', 'online_only', 'out_of_stock', 'sephora_exclusive', 'child_count', 'ingredient_count', 'highlights_count', 'name_length', 'brand_avg_rating', 'has_variations']
+=== ОБОСНОВАНИЕ МЕТРИК ===
+MAE (основная): интерпретируема в долларах, понятна бизнесу
+RMSE: штрафует за большие ошибки, важна для выбросов
+R²: доля объясненной дисперсии, для сравнения моделей
 
-Correlation with price:
-price_usd            1.000000
-price_usd_log        0.833257
-is_premium           0.689951
-online_only          0.091808
-has_variations       0.077812
-rating               0.056934
-limited_edition      0.046343
-brand_avg_rating     0.032068
-new                  0.028793
-ingredient_count     0.012068
-out_of_stock        -0.022198
-child_count         -0.051893
-highlights_count    -0.055640
-reviews             -0.056365
-brand_id            -0.066667
-name_length         -0.088886
-loves_count         -0.089607
-sephora_exclusive   -0.140527
+=== ФИНАЛЬНЫЕ РЕЗУЛЬТАТЫ ===
+Best model: Gradient Boosting (optimized)
+Test MAE: $21.00
+Test RMSE: $37.77
+Test R²: 0.3778
+
+=== ТОП-10 ПРИЗНАКОВ ===
+brand_id: 0.2425
+brand_avg_rating: 0.1775
+reviews: 0.1296
+ingredient_count: 0.1007
+rating: 0.0956
+loves_count: 0.0839
+name_length: 0.0636
+highlights_count: 0.0268
+child_count: 0.0247
+has_variations: 0.0178
